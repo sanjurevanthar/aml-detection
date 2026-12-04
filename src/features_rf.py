@@ -12,8 +12,11 @@ def build_features(df):
     """df: cleaned (sorted by time) frame from src.data.clean(). Returns a feature frame
     with the same index, plus the label."""
     paid = df["amt_paid"]
-    from_key = (df["src_bank"].astype(str) + "_" + df["src_acct"].astype(str)).factorize()[0]
-    to_key = (df["dst_bank"].astype(str) + "_" + df["dst_acct"].astype(str)).factorize()[0]
+    # One shared factorize so a sender code and a receiver code mean the same account.
+    src = df["src_bank"].astype(str) + "_" + df["src_acct"].astype(str)
+    dst = df["dst_bank"].astype(str) + "_" + df["dst_acct"].astype(str)
+    codes = pd.concat([src, dst], ignore_index=True).factorize()[0]
+    from_key, to_key = codes[: len(df)], codes[len(df):]
     secs = (df["timestamp"] - df["timestamp"].min()).dt.total_seconds()
 
     out = pd.DataFrame(index=df.index)
