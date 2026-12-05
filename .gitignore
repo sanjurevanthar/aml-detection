@@ -1,10 +1,8 @@
-# data, models and outputs stay on your computer, not GitHub
+# data and models stay on your computer, not GitHub
 data/*
 models/*
-outputs/*
 !data/.gitkeep
 !models/.gitkeep
-!outputs/.gitkeep
 
 # large data formats
 *.csv
@@ -25,3 +23,7 @@ kaggle.json
 !results/**
 !data/sample/
 !data/sample/**
+
+# local docs, not pushed (keep the folder via .gitkeep)
+docs/*
+!docs/.gitkeep
