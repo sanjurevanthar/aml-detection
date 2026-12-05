@@ -67,6 +67,10 @@ df = df.withColumn("split", split_col).withColumn("is_tail", F.col("day") >= TAI
 
 # COMMAND ----------
 
+# This table is derived (rebuilt from SRC_TABLE every run), so drop it first. An old
+# version has a different schema, and with table ACLs on, Delta refuses to change the
+# schema of an existing table on overwrite.
+spark.sql(f"DROP TABLE IF EXISTS {OUT_TABLE}")
 df.write.mode("overwrite").format("delta").saveAsTable(OUT_TABLE)
 print(f"Saved {OUT_TABLE}")
 
