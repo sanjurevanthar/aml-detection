@@ -1,0 +1,28 @@
+{
+  "model": "isolation_forest",
+  "split": "val",
+  "baseline": {
+    "pr_auc": 0.0020595277143365944,
+    "roc_auc": 0.7060096025821881,
+    "recall_at_top_1pct": 0.003861003861003861,
+    "precision_at_top_1pct": 0.0004142931123770067,
+    "precision_at_100": 0.0,
+    "n": 965524,
+    "n_laundering": 1036
+  },
+  "tuned": {
+    "pr_auc": 0.002906332503783285,
+    "roc_auc": 0.6547026194008583,
+    "recall_at_top_1pct": 0.045366795366795366,
+    "precision_at_top_1pct": 0.004867944070429829,
+    "precision_at_100": 0.0,
+    "n": 965524,
+    "n_laundering": 1036
+  },
+  "tuned_params": {
+    "n_estimators": 100,
+    "max_samples": 16384,
+    "max_features": 0.8,
+    "featset": "no_fmt"
+  }
+}
