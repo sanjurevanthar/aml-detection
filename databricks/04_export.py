@@ -1,8 +1,8 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 05 - Export to Parquet
+# MAGIC # 04 - Export to Parquet
 # MAGIC Hand-off to the local ML side (pandas / LightGBM). Two files, joined later on `txn_id`:
-# MAGIC - `transactions.parquet`: cleaned transactions + `split` (inputs for `ml/features.py`)
+# MAGIC - `transactions.parquet`: cleaned transactions + `split` (inputs for the ML notebooks; features are built in `src/features_rf.py`)
 # MAGIC - `rules_scored.parquet`: rule flags + `rule_score` (the baseline's test-set scores)
 # MAGIC
 # MAGIC Download the folder from the Volume into `data/` on your laptop.

@@ -18,9 +18,7 @@ flowchart TD
     subgraph DBX["Databricks (PySpark)"]
         B["01_ingest<br/>clean columns, build keys + txn_id"] --> C["02_split<br/>train / val / test by time"]
         C --> D["03_rules_engine<br/>rule flags + rule_score"]
-        C -.-> E["04_features (optional)<br/>behavior features"]
-        D --> F["05_export<br/>write Parquet"]
-        E -.-> F
+        D --> F["04_export<br/>write Parquet"]
     end
 
     F --> G["Parquet files (data/)"]
@@ -42,10 +40,9 @@ flowchart TD
 | 1 | `databricks/01_ingest.py` | Read the raw CSV, give columns clean names, build `from_key` / `to_key` (bank + account) and a unique `txn_id`, save the Delta table `workspace.aml.transactions`. |
 | 2 | `databricks/02_split.py` | Add `day`, `split` (train days 0-5, val days 6-7, test days 8-17, same as `src/split.py`) and `is_tail`, by **time**, once, so rules and ML are tested on identical rows. |
 | 3 | `databricks/03_rules_engine.py` | Flag each transaction with simple rules (large amount, round amount, currency change, cash/Bitcoin, high velocity) and sum them into `rule_score`. This is the baseline. |
-| 4 | `databricks/04_features.py` | Optional. Spark version of the behavior features, only if pandas is too slow. |
-| 5 | `databricks/05_export.py` | Write the results as Parquet so the ML side can load them. |
-| 6 | `ml/features.py`, `train.py` | Build features from past data only, train and tune the models. |
-| 7 | `ml/evaluate.py`, `common/metrics.py` | Score rules and ML with the same metrics on the same test rows. |
+| 4 | `databricks/04_export.py` | Write the results as Parquet so the ML side can load them. |
+| 5 | `src/features_rf.py`, `notebooks/*_impl.ipynb` | Build features from past data only (pandas), train and tune each model. |
+| 6 | `notebooks/compare.ipynb` | Score rules and ML with the same metrics on the same test rows. |
 
 ### Design decisions
 
