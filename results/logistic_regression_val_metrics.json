@@ -1,0 +1,26 @@
+{
+  "model": "logistic_regression",
+  "split": "val",
+  "baseline": {
+    "pr_auc": 0.06533607628825944,
+    "roc_auc": 0.9473222498205703,
+    "recall_at_top_1pct": 0.33204633204633205,
+    "precision_at_top_1pct": 0.035629207664422576,
+    "precision_at_100": 0.35,
+    "n": 965524,
+    "n_laundering": 1036
+  },
+  "tuned": {
+    "pr_auc": 0.19473387274419068,
+    "roc_auc": 0.9487873889133935,
+    "recall_at_top_1pct": 0.472007722007722,
+    "precision_at_top_1pct": 0.05064733298808907,
+    "precision_at_100": 0.68,
+    "n": 965524,
+    "n_laundering": 1036
+  },
+  "tuned_params": {
+    "C": 0.01,
+    "class_weight": null
+  }
+}
