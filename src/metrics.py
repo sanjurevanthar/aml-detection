@@ -26,6 +26,6 @@ def summarize(y, score):
         "recall_at_top_1pct": recall_at_top_pct(y, score, 0.01),
         "precision_at_top_1pct": float(precision_at_k(y, score, max(1, int(len(y) * 0.01)))),
         "precision_at_100": precision_at_k(y, score, 100),
-        "n": int(len(y)),
+        "n": len(y),
         "n_laundering": int(y.sum()),
     }
