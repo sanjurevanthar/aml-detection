@@ -1,0 +1,30 @@
+{
+  "model": "lightgbm",
+  "split": "val",
+  "baseline": {
+    "pr_auc": 0.45693014643472085,
+    "roc_auc": 0.9827656594257111,
+    "recall_at_top_1pct": 0.7712355212355212,
+    "precision_at_top_1pct": 0.0827550491973071,
+    "precision_at_100": 0.98,
+    "n": 965524,
+    "n_laundering": 1036
+  },
+  "tuned": {
+    "pr_auc": 0.45884073064813913,
+    "roc_auc": 0.9820746812544533,
+    "recall_at_top_1pct": 0.7461389961389961,
+    "precision_at_top_1pct": 0.08006214396685656,
+    "precision_at_100": 0.99,
+    "n": 965524,
+    "n_laundering": 1036
+  },
+  "tuned_params": {
+    "num_leaves": 31,
+    "min_child_samples": 200,
+    "reg_lambda": 1,
+    "colsample_bytree": 0.8,
+    "scale_pos_weight": 1.0,
+    "n_estimators": 147
+  }
+}
