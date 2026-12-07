@@ -1,0 +1,9 @@
+review budget,transactions reviewed,model,laundering caught,recall,precision
+top 0.5%,4313,LightGBM,409,0.4278,0.0948
+top 0.5%,4313,Spark rule engine,4,0.0042,0.0009
+top 1.0%,8627,LightGBM,540,0.5649,0.0626
+top 1.0%,8627,Spark rule engine,7,0.0073,0.0008
+top 2.0%,17255,LightGBM,669,0.6998,0.0388
+top 2.0%,17255,Spark rule engine,17,0.0178,0.001
+top 5.0%,43139,LightGBM,803,0.84,0.0186
+top 5.0%,43139,Spark rule engine,32,0.0335,0.0007

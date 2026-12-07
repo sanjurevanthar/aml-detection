@@ -11,7 +11,12 @@
 
 TXN_TABLE = "workspace.aml.transactions_split"
 RULES_TABLE = "workspace.aml.rules_scored"
-EXPORT_DIR = "/Volumes/workspace/default/raw_data/export"
+
+# Outputs get their own volume in the project schema (the raw CSV stays in raw_data).
+# Volume path = /Volumes/<catalog>/<schema>/<volume>
+EXPORT_VOLUME = "workspace.aml.exports"
+EXPORT_DIR = "/Volumes/workspace/aml/exports"
+spark.sql(f"CREATE VOLUME IF NOT EXISTS {EXPORT_VOLUME}")
 
 # COMMAND ----------
 

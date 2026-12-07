@@ -1,0 +1,5 @@
+view,model,pr_auc,roc_auc,recall_at_top_1pct,precision_at_top_1pct,precision_at_100,n,n_laundering
+"Test, days 8-9 (main)",LightGBM,0.0931,0.9736,0.5649,0.0626,0.26,862792,956
+"Test, days 8-9 (main)",Spark rule engine,0.001,0.4702,0.0073,0.0008,0.0,862792,956
+"Test, all days (incl. tail)",LightGBM,0.1588,0.978,0.5841,0.1089,0.37,863900,1611
+"Test, all days (incl. tail)",Spark rule engine,0.0016,0.4436,0.0062,0.0012,0.0,863900,1611
