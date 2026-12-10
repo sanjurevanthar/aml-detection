@@ -31,18 +31,3 @@ def get_splits(df):
 def test_main_period(test):
     """Test rows from days 8-9 only (no tail), the fair view for reporting."""
     return test[~test["is_tail"]]
-
-
-def internal_train_folds(train):
-    """Return chronological, train-only folds for model selection and early stopping."""
-    if "day" not in train:
-        raise ValueError("train must contain the day column")
-
-    folds = (
-        (train["day"].le(2), train["day"].between(3, 4)),
-        (train["day"].le(4), train["day"].eq(5)),
-    )
-    result = [(train.loc[fit], train.loc[evaluate]) for fit, evaluate in folds]
-    if any(fit.empty or evaluate.empty for fit, evaluate in result):
-        raise ValueError("train must contain rows in days 0-5 for internal folds")
-    return result
