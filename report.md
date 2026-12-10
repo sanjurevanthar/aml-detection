@@ -1,6 +1,6 @@
 # Money Laundering Classification in Bank Transactions: Rule-Based Engine vs Machine Learning
 
-EAS 510 Project 2 | Team: Sanju Revanth A R, Maithili Joshi, TODO (third member, if any) | December 2026
+EAS 510 Project 2 | Team: Sanju Revanth A R, Maithili Joshi | December 2026
 
 ---
 
@@ -516,13 +516,12 @@ Apache Spark and Databricks documentation. TODO: URLs and access dates.
 
 ### 10.1 Individual contributions
 
-Based on the git history. Please correct this before submitting.
+Based on the git history.
 
 | Member | Contribution |
 |---|---|
 | Sanju Revanth A R | Spark pipeline, rule engine, dashboard; Random Forest, LightGBM, Isolation Forest; model comparison |
 | Maithili Joshi | Data loader, EDA and cleaning; Logistic Regression |
-| TODO | TODO (add if there is a third member) |
 
 ### 10.2 AI assistance disclosure
 
