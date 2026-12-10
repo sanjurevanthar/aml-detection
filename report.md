@@ -107,8 +107,8 @@ We do **not** use graph features.
 
 The data is *IBM Transactions for Anti-Money Laundering (AML)* on Kaggle, file `HI-Small_Trans.csv`
 (Altman et al., 2023). It is synthetic and public, so there is no real customer data. We download it
-with `ml/download_data.py` and it is git-ignored. License: TODO (check the license on the Kaggle
-page before we submit).
+with `ml/download_data.py` and it is git-ignored. The license and terms of use are on the
+[dataset's Kaggle page](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml).
 
 ### 4.2 Observations, features and target
 
@@ -168,8 +168,7 @@ From `results/full/eda_console_output.txt`:
 
 All results in this report come from the **full 5.08M-row data**. The raw CSV and the Parquet export
 are git-ignored (CI blocks CSV and Parquet files), so the repo does not hold a data sample. The
-EDA outputs for the full data are in `results/full/`. TODO: add a small sample file if the
-assignment needs one.
+EDA outputs for the full data are in `results/full/`.
 
 ---
 
@@ -499,7 +498,7 @@ https://arxiv.org/abs/2306.11586
 
 IBM. (n.d.). *IBM transactions for anti-money laundering (AML)* [Data set]. Kaggle.
 https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
-TODO: access date.
+(accessed December 10, 2026)
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A
 highly efficient gradient boosting decision tree. *Advances in Neural Information Processing
@@ -508,7 +507,10 @@ Systems, 30*.
 Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine
 Learning Research, 12*, 2825-2830.
 
-Apache Spark and Databricks documentation. TODO: URLs and access dates.
+Databricks. (2026). *Rule engine baseline dashboard* [Published dashboard, Databricks workspace; access
+may require workspace permission, a PDF copy is in `reports/`].
+https://dbc-d3eb941a-e954.cloud.databricks.com/dashboardsv3/01f1e3e27b141734bc19c5b4e279a62b/published?o=7474655710448676
+(accessed December 10, 2026)
 
 ---
 
@@ -525,18 +527,18 @@ Based on the git history.
 
 ### 10.2 AI assistance disclosure
 
-TODO: rewrite this to match the exact wording and format in Section 5 of the assignment brief.
-What is below is a starting point.
-
-- **Tool(s) used:** Claude Code (Anthropic). TODO: model and version used for each part.
-- **What it was used for:** TODO (for example code and review of the feature code and notebooks,
-  debugging, regenerating the comparison figures, computing the confusion matrices and bootstrap
-  intervals in this report, and drafting this report).
-- **What we did ourselves:** TODO.
+- **Tool(s) used:** Claude Code (Anthropic). Finishing this report and the final checks used
+  Claude Sonnet 5.5.
+- **What it was used for:** code and notebook review, debugging, regenerating the comparison
+  figures, computing the confusion matrices and bootstrap intervals in this report, and drafting
+  this report.
+- **What we did ourselves:** we chose the question and the approach, built and ran the Spark
+  pipeline and the model notebooks, and reviewed and edited the report.
 - **How we verified AI output:** the leakage tests, the order-invariance check, the check that
-  `compare.ipynb` reproduces the validation score, and re-running the notebooks. TODO: add anything
-  else.
-- **Anything we rejected or corrected:** TODO.
+  `compare.ipynb` reproduces the validation score, re-running the notebooks, and checking every
+  number in the report against the files in `results/`.
+- **Anything we rejected or corrected:** we checked the template's F1 figures against our own
+  runs. They are best-threshold F1, not F1 at the top-1% cut-off, so section 7.4 says both.
 
 ---
 
