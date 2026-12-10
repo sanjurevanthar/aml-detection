@@ -79,8 +79,8 @@ the recall of the rule engine. If the ratio is below 2x, the answer is no.
 **Rule-based systems** are what most banks run today: threshold rules for large amounts,
 structuring rules for amounts just under the $10,000 US reporting line, and velocity rules for many
 transfers in a short time. **Classical ML** (logistic regression, random forest, gradient boosting)
-learns the weights from labeled data instead of having people set them (Ke et al., 2017; Pedregosa
-et al., 2011). **Graph methods** look at the network of accounts: fan-in, fan-out, scatter-gather
+learns the weights from labeled data instead of having people set them.
+**Graph methods** look at the network of accounts: fan-in, fan-out, scatter-gather
 and cycles, and graph neural networks learn on that network directly (Egressy et al., 2023).
 
 The dataset and benchmark come from Altman et al. (2023). On HI-Small they report a minority-class
@@ -499,13 +499,6 @@ https://arxiv.org/abs/2306.11586
 IBM. (n.d.). *IBM transactions for anti-money laundering (AML)* [Data set]. Kaggle.
 https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
 (accessed December 10, 2026)
-
-Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A
-highly efficient gradient boosting decision tree. *Advances in Neural Information Processing
-Systems, 30*.
-
-Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine
-Learning Research, 12*, 2825-2830.
 
 Databricks. (2026). *Rule engine baseline dashboard* [Published dashboard, Databricks workspace; access
 may require workspace permission, a PDF copy is in `reports/`].
