@@ -522,8 +522,8 @@ Based on the git history.
 
 | Member | Contribution |
 |---|---|
-| Sanju Revanth A R | Spark pipeline, rule engine, dashboard; Random Forest, LightGBM, Isolation Forest; model comparison |
-| Maithili Joshi | Data loader, EDA and cleaning; Logistic Regression |
+| Sanju Revanth A R | Spark pipeline, rule engine, dashboard; Random Forest, LightGBM, Isolation Forest |
+| Maithili Joshi | Data loader, EDA and cleaning; Logistic Regression; model comparison |
 
 ### 10.2 AI assistance disclosure
 
